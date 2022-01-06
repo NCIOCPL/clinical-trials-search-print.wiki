@@ -53,3 +53,7 @@ Configuration is stored in the `web.config` file. The intention is that the same
 ### Clinical Trials API Key
 
 The clinical trials API key is stored in an environment variable on the individual server. The name of the environment variable is stored in the `ClinicalTrialsAPIKey_VAR` appSettings key.
+
+### Classes
+
+[[/images/diagrams/ClassDiagram.png|Classes]]

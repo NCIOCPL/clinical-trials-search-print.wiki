@@ -1,0 +1,72 @@
+@startuml ClassDiagram
+
+class CTSPrintRequestHandler {
+
+}
+
+CTSPrintRequestHandler <|-- IHttpHandler
+CTSPrintRequestHandler o- ClinicalTrialAPIClient
+CTSPrintRequestHandler o-- PrintRenderer
+CTSPrintRequestHandler o-- PrintCacheManager
+
+class ClinicalTrialAPIClient {
+    + GetOneTrial()
+    + GetMultipleTrials()
+    + LookupDiseaseCodes() : DiseaseCollection
+    + LookupInterventionCodes() : InterventionCollection
+}
+
+class PrintRenderer {
+    + string Render(ClinicalTrial[] trials, SearchCriteria criteria)
+}
+note bottom: Uses the existing velocity classes.
+
+class ClinicalTrial {
+
+}
+
+class Disease {
+    string ID
+    string Name
+}
+
+
+note as existingClasses
+    May be the existing classes.
+    May be JObjects.
+end note
+
+ClinicalTrial ..  existingClasses
+Disease ..  existingClasses
+Intervention ..  existingClasses
+
+
+class DiseaseCollection
+note bottom: Just an IEnumerable<Disease>
+
+class Intervention {
+    string ID
+    string Name
+}
+class InterventionCollection
+note bottom: Just an IEnumerable<Intervention>
+
+class SearchCriteriaFactory {
+    + {static} SearchCriteria Create (ClinicalTrialAPIClient client, JObject requestBody)
+}
+note right of SearchCriteriaFactory::Create
+    client: The API client
+    rawCriteria: The raw search criteria from the request body.
+end note
+
+class SearchCriteria {
+    Boolean HasCriteria
+}
+
+class PrintCacheManager {
+    + Guid Save(string page)
+    + string GetPage(string id)
+}
+
+
+@enduml
