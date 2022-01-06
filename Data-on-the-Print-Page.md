@@ -1,6 +1,6 @@
 # Where do things on the "Print Results" page come from?
 
-Search Criteria: Passed in (see request.md for changes in what's passed)
+Search Criteria: Passed in (see the [the HTTP Request](HTTP-Request) for what's passed.)
 
 For each trial....
 
