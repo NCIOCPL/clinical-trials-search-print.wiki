@@ -50,6 +50,10 @@ An invalid cache ID (e.g. "chicken" instead of a GUID) also results in an HTTP 4
 
 Configuration is stored in the `web.config` file. The intention is that the same configuration will be used across all tiers, removing the need for web.config transformations. Additonally, no sensitive information is to be stored in the web.config, allowing the configuration to be stored in a public source repository.
 
+### Database Connection String
+
+The per-environment database connection string is stored in `localConfig\connectionStrings.config`.  This file is excluded from version control and is referenced via the `configSource` attribute of the web.config's `connectionStrings` element.
+
 ### Clinical Trials API Key
 
 The clinical trials API key is stored in an environment variable on the individual server. The name of the environment variable is stored in the `ClinicalTrialsAPIKey_VAR` appSettings key.
