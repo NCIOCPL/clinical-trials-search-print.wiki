@@ -58,6 +58,6 @@ The per-environment database connection string is stored in `localConfig\connect
 
 The clinical trials API key is stored in an environment variable on the individual server. The name of the environment variable is stored in the `ClinicalTrialsAPIKey_VAR` appSettings key.
 
-### Classes
+## Classes
 
 [[[/images/diagrams/ClassDiagram.png|Classes]]](images/diagrams/ClassDiagram.png)
