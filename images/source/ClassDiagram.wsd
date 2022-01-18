@@ -64,7 +64,7 @@ class SearchCriteria {
 }
 
 class PrintCacheManager {
-    + Guid Save(string[] trialIds, string page)
+    + Guid Save(string[] trialIds, SearchCriteria criteria, string page)
     + string GetPage(string id)
 }
 
