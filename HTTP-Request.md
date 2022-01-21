@@ -36,5 +36,5 @@ Continue to pass search criteria.
 ```
 **Notes:**
 * `link_template` is the server-relative link with the search criteria, but with the actual trial ID replaced by the text `<TRIAL_ID>` so it can be replaced.
-* `new_search_link` is the server-relative link the user should follow to start a new clinical trial search. (i.e. The path to either the basic or advanced clinical trials search page.)
+* `new_search_link` is the server-relative link the user should follow to start a new clinical trial search. (i.e. The path to either the basic or advanced clinical trials search page.) _If this value is omitted, the path to the basic search is assumed._
 * `search_criteria` is an object containing any or all of the fields in clinical trial search app's [Search Criteria Object](https://github.com/NCIOCPL/clinical-trials-search-app/blob/develop/src/constants/index.js#L64-L108)
