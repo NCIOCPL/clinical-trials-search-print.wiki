@@ -1,0 +1,46 @@
+@startuml BusinessObjects
+
+class ClinicalTrial {
+
+}
+
+class Disease {
+    string ID
+    string Name
+}
+
+
+note as existingClasses
+    May be the existing classes.
+    May be JObjects.
+end note
+
+ClinicalTrial ..  existingClasses
+Disease ..  existingClasses
+Intervention ..  existingClasses
+
+
+class DiseaseCollection
+note bottom: Just an IEnumerable<Disease>
+
+class Intervention {
+    string ID
+    string Name
+}
+class InterventionCollection
+note bottom: Just an IEnumerable<Intervention>
+
+class SearchCriteriaFactory {
+    + {static} SearchCriteria Create (ClinicalTrialAPIClient client, JObject requestBody)
+}
+note right of SearchCriteriaFactory::Create
+    client: The API client
+    rawCriteria: The raw search criteria from the request body.
+end note
+
+class SearchCriteria {
+    Boolean HasCriteria
+}
+
+
+@enduml

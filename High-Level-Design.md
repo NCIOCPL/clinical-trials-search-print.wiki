@@ -61,3 +61,7 @@ The clinical trials API key is stored in an environment variable on the individu
 ## Classes
 
 [[[/images/diagrams/ClassDiagram.png|Classes]]](images/diagrams/ClassDiagram.png)
+
+### Business Objects
+
+[[[/images/diagrams/BusinessObjects.png|Classes]]](images/diagramsBusinessObjects.png)
