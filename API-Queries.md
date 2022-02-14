@@ -1,0 +1,19 @@
+All queries are against https://clinicaltrialsapi.cancer.gov.
+
+- The v2 Swagger/Open API document is at: https://clinicaltrialsapi.cancer.gov/doc
+- The root of the API is https://clinicaltrialsapi.cancer.gov/api/v2
+
+
+## Disease name Lookup
+
+```
+/diseases?codes=C4872&codes=C9245&include=name&include=codes
+```
+
+Include a separate `codes=` parameter for each c-code.
+
+## Intervention name lookup
+
+```
+/interventions?codes=C124648&codes=c2039&include=name&include=codes
+```
