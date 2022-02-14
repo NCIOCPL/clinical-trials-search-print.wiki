@@ -4,6 +4,21 @@ All queries are against https://clinicaltrialsapi.cancer.gov.
 - The root of the API is https://clinicaltrialsapi.cancer.gov/api/v2
 - All queries require a valid `x-api-key` header.
 
+## Lookup single trial
+
+```
+GET /trials/NCT1234
+```
+
+## Lookup multiple trials
+```
+POST /trials
+{
+    "from": 0,
+    "size": 10,
+    "nci_id": ["NCI-2014-01507","NCI-2015-00054","NCI-2013-00875"]
+}
+```
 
 ## Disease name Lookup
 
