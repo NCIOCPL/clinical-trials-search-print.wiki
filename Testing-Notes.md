@@ -23,5 +23,3 @@ The links being passed are structured correctly.  To test this on your local mac
     5. Replace the `https:` with `http:`
     6. Replace `www-blue-dev.cancer.gov` with `localhost:3000` (That's the default port number for the trials application. If you're using a different one, make the appropriate substitution.)
     7. Press the `Enter` key to go to the new address.
-
-This workaround is not required when running in an ACSF environment.
