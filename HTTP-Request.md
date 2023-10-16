@@ -1,23 +1,5 @@
 An HTTP POST request is used for invoking the print service
 
-## Old
-
-**Query params**
-```
-a=24&loc=1&rl=2&st=C3471&t=C3208&z=20850&zp=100
-```
-
-**Request Body**
-```
-{
-    "TrialIDs": [ "NCI-2015-01906", "NCI-2017-01240", "NCI-2015-01906", "NCI-2017-01240" ]
-}
-
-```
-
-
-## New
-
 **Query params**
 
 Continue to pass search criteria.
