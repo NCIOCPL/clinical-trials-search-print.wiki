@@ -9,8 +9,8 @@
 1. Go to the `.aws` subdirectory under your user home directory (`%USERPROFILE%`).
 1. Set the `configuration` file to contain only the lines:
 ```
-    [default]
-    region = us-east-1
+[default]
+region = us-east-1
 ```
 1. Set the `credentials` file to contain only the lines:
 ```
