@@ -6,3 +6,12 @@
 
 ## Data Migration
 
+- Using SQL Server Management Studio, run this query.
+  * ⚠️**Column order is critical**⚠️
+  * Query from [issue 102](https://github.com/NCIOCPL/clinical-trials-search-print/issues/102#issuecomment-2305490967).
+```sql
+select printid, cachedate, content
+, (select string_agg(trialid,',') from ctprintresult pr where pr.printid = c.printid ) as trialids
+, searchparams
+from ctPrintResultCache c
+```
