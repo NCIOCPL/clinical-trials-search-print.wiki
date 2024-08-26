@@ -6,12 +6,21 @@
 
 ## Data Migration
 
-- Using SQL Server Management Studio, run this query.
-  * ⚠️**Column order is critical**⚠️
-  * Query from [issue 102](https://github.com/NCIOCPL/clinical-trials-search-print/issues/102#issuecomment-2305490967).
-```sql
-select printid, cachedate, content
-, (select string_agg(trialid,',') from ctprintresult pr where pr.printid = c.printid ) as trialids
-, searchparams
-from ctPrintResultCache c
-```
+1. Using SQL Server Management Studio, connect to `ncidb-p467-c`
+1. Run this query.
+   * ⚠️**The output's column order is vital**⚠️
+   * Query from [issue 102](https://github.com/NCIOCPL/clinical-trials-search-print/issues/102#issuecomment-2305490967).
+    ```sql
+    select printid, cachedate, content
+    , (select string_agg(trialid,',') from ctprintresult pr where pr.printid = c.printid ) as trialids
+    , searchparams
+    from ctPrintResultCache c
+    ```
+2. Right-click on the grid of results
+   - Choose "Save Results As"
+   - Enter a file name.
+   - For the "Save as type" field, choose `CSV (Comma delimited) (*.csv)`
+     - This step is important as the data migration expects the version of CSV which management studio generates.
+   - Click "Save"
+
+and use management studio's 
