@@ -11,7 +11,7 @@
 
 ### Export Data from the Existing System
 
-1. Using SQL Server Management Studio, connect to `ncidb-p467-c`
+1. Using SQL Server Management Studio, connect to the clinical trials database instance.
 1. Run this query.
    * ⚠️**The output's column order is vital**⚠️
    * Query from [issue 102](https://github.com/NCIOCPL/clinical-trials-search-print/issues/102#issuecomment-2305490967).
