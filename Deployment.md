@@ -32,7 +32,7 @@
 
 ### Configure S3 Bucket
 
-Create an S3 bucket with an object lifecycle policy to delete objects 90 days after their creation.  There is no need to set up versioning or allow public access.
+Create an S3 bucket with an object lifecycle policy to delete objects 90 days after their creation.  There is no need to set up versioning or allow public access.  (This should be the same S3 bucket as the configured application.)
 
 ### Import to S3 Bucket
 
