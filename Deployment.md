@@ -7,6 +7,14 @@
 - `ClinicalTrials_S3BucketName` - must be set to contain the name of an S3 bucket for which the machine's default AWS profile has both read and write privileges.
   - The variable name may be changed by editing the web.config and changing the value of `S3BucketName_Var` in the `appSettings` section.
 
+### Application Event Viewer Log
+
+- The application logs errors to the `cts.print` event log.  This log may be created via this PowerShell script. (Requires elevated permissions.)
+
+  ```powershell
+  powershell -Command "$LogName = 'cts.print'; if([System.Diagnostics.EventLog]::SourceExists($LogName)){Write 'Eventlog already exists'}else{[System.Diagnostics.EventLog]::CreateEventSource($LogName,$LogName)}"
+  ```
+
 ## Data Migration
 
 ### Export Data from the Existing System
