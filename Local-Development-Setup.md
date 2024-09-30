@@ -8,20 +8,26 @@
 1. Run `aws configure` using the information from that page.
 1. Go to the `.aws` subdirectory under your user home directory (`%USERPROFILE%`).
 1. Set the `configuration` file to contain only the lines:
-```
-[default]
-region = us-east-1
-```
+   ```
+   [default]
+   region = us-east-1
+   ```
 1. Set the `credentials` file to contain only the lines:
-```
-[default]
-aws_access_key_id=🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
-aws_secret_access_key=🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
-aws_session_token=🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
-```
+   ```
+   [default]
+   aws_access_key_id=🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
+   aws_secret_access_key=🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
+   aws_session_token=🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥🟥
+   ```
 1. Run `aws s3 ls` to verify that the credentials are correct.
 1. Set the `.aws` directory to be readable by the machine's `IIS_IUSRS` group.
 1. Run `IISReset /restart`
+1. In the `web.config` file, add these two entries to the `appSettings` section:
+   ```
+   <add key="AWSProfilesLocation" value="c:\users\<<USER_DIRECTORY>>\.aws\credentials" />
+   <add key="AWSRegion" value="us-east-1" />
+   ```
+   - Be sure to replace `<<USER_DIRECTORY>>` with your actual user directory name.
 1. The application should now be able to access the S3 bucket.
 
 **NOTE:**  When updating the credentials (this will be required at least daily), copy the entire "Option 2" profile to the `credentials` file, removing the profile name and replacing the three lines in the `[default]` profile.
