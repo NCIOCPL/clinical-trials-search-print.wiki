@@ -1,5 +1,7 @@
 (This is a first draft and subject to updates/correction)
 
+⚠️ These steps are only for **local development**. When the application is deployed to an EC2 instance, permissions for accessing the S3 bucket are part of the instance configuration.
+
 1. [Install the AWS command line client](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
 1. Login to iam.cancer.gov
 1. Select "Cloud One Identity Center"
@@ -28,6 +30,7 @@
    <add key="AWSRegion" value="us-east-1" />
    ```
    - Be sure to replace `<<USER_DIRECTORY>>` with your actual user directory name.
+   - These entries are only used for **local development**.
 1. The application should now be able to access the S3 bucket.
 
 **NOTE:**  When updating the credentials (this will be required at least daily), copy the entire "Option 2" profile to the `credentials` file, removing the profile name and replacing the three lines in the `[default]` profile.
