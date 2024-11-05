@@ -14,4 +14,4 @@ Printable pages are retained for 90 days before being deleted.  The retention pe
    1. Click the checkbox to acknowledge  the impact of the change.
    1. Scroll down and click "Save" again.
 
- * Ideally, there would be a way to have the change only apply to _new_ objects.  But that option doesn't seem to be available.
+\* Ideally, there would be a way to have the change only apply to _new_ objects.  But that option doesn't seem to be available.
