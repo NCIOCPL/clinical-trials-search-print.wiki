@@ -1,4 +1,11 @@
-Printable pages are retained for 90 days before being deleted.  The retention period is managed via the AWS console.  To change it, follow these steps:
+Printable pages are retained for 90 days before being deleted.  The retention period is managed in AWS and not in the clinical trials print code.
+
+This is not a hard "delete after exactly 2160 hours" (90 days x 24 hours); instead, it's more of a _minimum_ period to retain the page.  Documents are often deleted overnight, and it may be more than a day after the minimum date.
+
+
+# Changing the Retention Period
+
+The retention period is managed via the AWS console.  To change it, follow these steps:
 
 1. Log in to the AWS console's CTS print AWS account.
 1. Go to the S3 management section.
